@@ -1,0 +1,144 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/kitsnap_3d/ui/kitsnap_dock.gd" id="1_dock"]
+
+[node name="KitSnap3D" type="PanelContainer"]
+custom_minimum_size = Vector2(268, 360)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dock")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "KitSnap 3D · Modular Studio"
+
+[node name="Tabs" type="TabContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Zoo" type="VBoxContainer" parent="Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+metadata/_tab_index = 0
+
+[node name="SearchRow" type="HBoxContainer" parent="Margin/VBox/Tabs/Zoo"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SearchEdit" type="LineEdit" parent="Margin/VBox/Tabs/Zoo/SearchRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Filter modular pieces..."
+
+[node name="ScanBtn" type="Button" parent="Margin/VBox/Tabs/Zoo/SearchRow"]
+layout_mode = 2
+tooltip_text = "Rescan library folders"
+text = "Scan"
+
+[node name="AddDirBtn" type="Button" parent="Margin/VBox/Tabs/Zoo/SearchRow"]
+visible = false
+layout_mode = 2
+tooltip_text = "Add another modular library folder"
+text = "+Dir"
+
+[node name="FilterRow" type="HBoxContainer" parent="Margin/VBox/Tabs/Zoo"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CategoryFilter" type="OptionButton" parent="Margin/VBox/Tabs/Zoo/FilterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FavOnlyBtn" type="Button" parent="Margin/VBox/Tabs/Zoo/FilterRow"]
+visible = false
+layout_mode = 2
+tooltip_text = "Show favorites only"
+toggle_mode = true
+text = "Favs"
+
+[node name="StarBtn" type="Button" parent="Margin/VBox/Tabs/Zoo/FilterRow"]
+visible = false
+layout_mode = 2
+tooltip_text = "Toggle favorite on selected asset"
+text = "★"
+
+[node name="ZooList" type="ItemList" parent="Margin/VBox/Tabs/Zoo"]
+layout_mode = 2
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(36, 36)
+
+[node name="Snap" type="VBoxContainer" parent="Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+metadata/_tab_index = 1
+
+[node name="GridCheck" type="CheckBox" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+button_pressed = true
+text = "Metric Grid Snap"
+
+[node name="GridRow" type="HBoxContainer" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+
+[node name="GridLabel" type="Label" parent="Margin/VBox/Tabs/Snap/GridRow"]
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+text = "Grid Step"
+
+[node name="GridStep" type="OptionButton" parent="Margin/VBox/Tabs/Snap/GridRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NormalCheck" type="CheckBox" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+text = "Align to Surface Normal"
+
+[node name="VertexCheck" type="CheckBox" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+text = "Vertex Snap"
+
+[node name="SocketCheck" type="CheckBox" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+button_pressed = true
+text = "Magnetic Sockets (KS_Socket*)"
+
+[node name="YawRow" type="HBoxContainer" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+
+[node name="YawLabel" type="Label" parent="Margin/VBox/Tabs/Snap/YawRow"]
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+text = "Yaw (deg)"
+
+[node name="YawSpin" type="SpinBox" parent="Margin/VBox/Tabs/Snap/YawRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -360.0
+max_value = 360.0
+step = 45.0
+
+[node name="GhostCheck" type="CheckBox" parent="Margin/VBox/Tabs/Snap"]
+layout_mode = 2
+button_pressed = true
+text = "Live 3D Ghost Preview"
+
+[node name="StatusLabel" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "KitSnap 3D · Ready"
+clip_text = true
